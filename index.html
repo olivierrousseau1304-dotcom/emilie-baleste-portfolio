@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emilie Baleste — 3D Character &amp; Creature Animator</title>
+  <meta name="description" content="Portfolio and animation reel of Emilie Baleste, a 3D character and creature animator working in Autodesk Maya. Hand-keyed bipeds, quadrupeds and stylized creatures. Animation Intern candidate, World of Warcraft, Summer 2027.">
+  <meta name="author" content="Emilie Baleste">
+  <meta name="theme-color" content="#070a11">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Emilie Baleste — 3D Character &amp; Creature Animator">
+  <meta property="og:description" content="Hand-keyed character and creature animation in Autodesk Maya. Animation Intern candidate, World of Warcraft, Summer 2027.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Emilie Baleste",
+    "jobTitle": "3D Character & Creature Animator",
+    "description": "Hand-keyed character and creature animation in Autodesk Maya.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Toulouse", "addressCountry": "FR" },
+    "knowsAbout": ["Autodesk Maya", "Character animation", "Creature animation", "Body mechanics", "Quadruped locomotion"],
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "ESMA — École Supérieure des Métiers Artistiques" }
+  }
+  </script>
+</head>
+<body class="intro-active">
+
+  <!-- Shared vector crest -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="crestGold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f7e6b8"/>
+        <stop offset=".45" stop-color="#d8b26a"/>
+        <stop offset="1" stop-color="#8f6a2f"/>
+      </linearGradient>
+    </defs>
+    <symbol id="crest-shape" viewBox="0 0 120 140">
+      <circle cx="60" cy="70" r="52" fill="rgba(9,13,20,.35)" stroke="url(#crestGold)" stroke-width="2"/>
+      <circle cx="60" cy="70" r="40" fill="none" stroke="url(#crestGold)" stroke-width="1" opacity=".7"/>
+      <path d="M60 38l26 32-26 32-26-32Z" fill="none" stroke="url(#crestGold)" stroke-width="3"/>
+      <circle cx="60" cy="70" r="6" fill="url(#crestGold)"/>
+      <path d="M60 3v12M60 125v12M9 70h12M99 70h12" stroke="url(#crestGold)" stroke-width="1.4" opacity=".8"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+
+  <!-- ── Intro veil ─────────────────────────────────────────────────────── -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__inner">
+      <svg class="intro__crest" viewBox="0 0 120 140" aria-hidden="true">
+        <use href="#crest-shape"></use>
+      </svg>
+      <p class="intro__name">Emilie Baleste</p>
+      <p class="intro__role">3D Character &amp; Creature Animator</p>
+      <div class="intro__bar"><span></span></div>
+      <p class="intro__hint">Entering the reel</p>
+    </div>
+  </div>
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header__inner">
+      <a class="brand" href="#top" aria-label="Emilie Baleste — back to top">
+        <svg class="brand__crest" viewBox="0 0 120 140" aria-hidden="true"><use href="#crest-shape"></use></svg>
+        <span class="brand__text">
+          <span class="brand__name">Emilie Baleste</span>
+          <span class="brand__role">3D Character Animator</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Primary navigation">
+        <a href="#reel">Reel</a>
+        <a href="#craft">Craft</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn btn--primary btn--small header__cta" href="#reel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Watch the reel
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ── Hero ─────────────────────────────────────────────────────────── -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__glow"></div>
+        <div class="hero__ring">
+          <svg viewBox="0 0 800 800">
+            <defs>
+              <linearGradient id="ringGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f3dfae" stop-opacity=".85"/>
+                <stop offset=".5" stop-color="#d8b26a" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#7f5f2c" stop-opacity=".7"/>
+              </linearGradient>
+            </defs>
+            <circle cx="400" cy="400" r="330" fill="none" stroke="url(#ringGold)" stroke-width="1"/>
+            <circle cx="400" cy="400" r="300" fill="none" stroke="url(#ringGold)" stroke-width="1" stroke-dasharray="2 14"/>
+            <circle cx="400" cy="400" r="238" fill="none" stroke="url(#ringGold)" stroke-width="1" stroke-dasharray="1 9"/>
+            <circle cx="400" cy="400" r="160" fill="none" stroke="url(#ringGold)" stroke-width="1"/>
+            <g fill="none" stroke="url(#ringGold)" stroke-width="1.2">
+              <path d="M400 70v34M400 696v34M70 400h34M696 400h34"/>
+              <path d="M400 96l13 20-13 20-13-20zM400 664l13 20-13 20-13-20zM96 400l20-13 20 13-20 13zM664 400l20-13 20 13-20 13z"/>
+              <path d="M400 150l9 14-9 14-9-14zM400 622l9 14-9 14-9-14zM150 400l14-9 14 9-14 9zM622 400l14-9 14 9-14 9z"/>
+            </g>
+            <g fill="url(#ringGold)" opacity=".8">
+              <circle cx="400" cy="70" r="2.5"/><circle cx="400" cy="730" r="2.5"/>
+              <circle cx="70" cy="400" r="2.5"/><circle cx="730" cy="400" r="2.5"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow reveal">
+            <span class="eyebrow__mark" aria-hidden="true"></span>
+            Animation Intern · World of Warcraft · R028384
+          </p>
+          <h1 class="hero__title reveal" style="--d:.06s">
+            <span class="hero__first">Emilie</span>
+            <span class="hero__last">Baleste</span>
+          </h1>
+          <p class="hero__lede reveal" style="--d:.12s">
+            Hand-keyed character and creature animation in Autodesk Maya.
+            Built on weight, anticipation and readable silhouettes — from first
+            block-out to final polish.
+          </p>
+          <div class="hero__actions reveal" style="--d:.18s">
+            <a class="btn btn--primary" href="#reel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Watch the reel
+            </a>
+          </div>
+          <dl class="hero__meta reveal" style="--d:.24s">
+            <div><dt>Based in</dt><dd>Toulouse, FR</dd></div>
+            <div><dt>Relocating</dt><dd>Irvine, CA · 2027</dd></div>
+            <div><dt>Available</dt><dd>Mid-May / June</dd></div>
+          </dl>
+        </div>
+
+        <aside class="char-sheet char-sheet--cv reveal" style="--d:.3s" aria-label="Curriculum vitae">
+          <div class="char-sheet__frame">
+            <span class="ornament ornament--tl" aria-hidden="true"></span>
+            <span class="ornament ornament--tr" aria-hidden="true"></span>
+            <span class="ornament ornament--bl" aria-hidden="true"></span>
+            <span class="ornament ornament--br" aria-hidden="true"></span>
+
+            <div class="char-sheet__head">
+              <svg class="char-sheet__crest" viewBox="0 0 120 140" aria-hidden="true"><use href="#crest-shape"></use></svg>
+              <div>
+                <p class="char-sheet__kicker">Curriculum vitae</p>
+                <h2 class="char-sheet__name">Emilie Baleste</h2>
+                <p class="char-sheet__sub">Updated December 2026</p>
+              </div>
+            </div>
+
+            <a class="char-sheet__cv" href="donnees/Emilie_Baleste_CV.pdf" target="_blank" rel="noopener">
+              <img src="assets/img/cv-preview.png" alt="Preview of Emilie Baleste’s December 2026 CV" width="1241" height="1754" loading="lazy">
+              <span class="char-sheet__cv-badge">New CV</span>
+            </a>
+
+            <div class="char-sheet__actions">
+              <a class="btn btn--ghost btn--small" href="donnees/Emilie_Baleste_CV.pdf" download>Download CV</a>
+              <a class="btn btn--ghost btn--small" href="donnees/Emilie_Baleste_CV.pdf" target="_blank" rel="noopener">Open full size</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
+    </section>
+
+    <!-- ── Principle marquee ────────────────────────────────────────────── -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Anticipation</span><i></i><span>Follow-through</span><i></i><span>Overshoot</span><i></i><span>Squash &amp; stretch</span><i></i><span>Weight &amp; balance</span><i></i><span>Arcs</span><i></i><span>FK / IK</span><i></i>
+        <span>Anticipation</span><i></i><span>Follow-through</span><i></i><span>Overshoot</span><i></i><span>Squash &amp; stretch</span><i></i><span>Weight &amp; balance</span><i></i><span>Arcs</span><i></i><span>FK / IK</span><i></i>
+      </div>
+    </div>
+
+    <!-- ── Reel ─────────────────────────────────────────────────────────── -->
+    <section class="section section--reel" id="reel">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__label reveal">Chapter I</p>
+          <h2 class="section__title reveal" style="--d:.05s">The reel</h2>
+          <p class="section__lede reveal" style="--d:.1s">
+            Four hand-keyed studies, one through-line: readable weight and clear intent.
+            A tiger leap, a quadruped walk, a tactical walk and an Argonian guard.
+          </p>
+        </header>
+
+        <div class="reel reveal">
+          <div class="reel__player frame">
+            <span class="ornament ornament--tl" aria-hidden="true"></span>
+            <span class="ornament ornament--tr" aria-hidden="true"></span>
+            <span class="ornament ornament--bl" aria-hidden="true"></span>
+            <span class="ornament ornament--br" aria-hidden="true"></span>
+
+            <video id="reelVideo" preload="metadata" playsinline controls>
+              <source src="assets/video/reel.mp4" type="video/mp4">
+              Your browser does not support embedded video. The reel is also available on request.
+            </video>
+            <img class="reel__poster" id="reelPoster" src="assets/img/poster-reel.svg" alt="Showreel title card: Animation Reel, four chapters" width="1920" height="1080">
+
+            <div class="reel__badge"><span class="dot"></span> Showreel · 2026</div>
+            <button class="reel__play" id="reelPlay" aria-label="Play the showreel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <p class="reel__unavailable" id="reelUnavailable" hidden>Video available on request.</p>
+          </div>
+
+          <aside class="reel__index">
+            <p class="reel__index-title">Reel index</p>
+            <ol class="chapter-list">
+              <!-- data-time is a fallback; chapters.json (generated by
+                   outils/integrer-videos.sh) overrides it at load time. -->
+              <li>
+                <button data-time="0" data-chapter="tiger-leap">
+                  <span class="chapter-list__time">00:00</span>
+                  <span class="chapter-list__name">Tiger leaps</span>
+                  <span class="chapter-list__type">Creature · Combat</span>
+                </button>
+              </li>
+              <li>
+                <button data-time="7" data-chapter="tiger-walk">
+                  <span class="chapter-list__time">00:07</span>
+                  <span class="chapter-list__name">Tiger walk cycle</span>
+                  <span class="chapter-list__type">Quadruped · Locomotion</span>
+                </button>
+              </li>
+              <li>
+                <button data-time="11" data-chapter="tactical-walk">
+                  <span class="chapter-list__time">00:11</span>
+                  <span class="chapter-list__name">Tactical walk</span>
+                  <span class="chapter-list__type">Biped · Locomotion</span>
+                </button>
+              </li>
+              <li>
+                <button data-time="15" data-chapter="argonian-guard">
+                  <span class="chapter-list__time">00:15</span>
+                  <span class="chapter-list__name">Argonian guard</span>
+                  <span class="chapter-list__type">Character · Combat</span>
+                </button>
+              </li>
+            </ol>
+          </aside>
+        </div>
+
+        <div class="reel__meta reveal">
+          <div><span>Format</span><strong>1920 × 1080 · 24 fps</strong></div>
+          <div><span>Software</span><strong>Autodesk Maya</strong></div>
+          <div><span>Focus</span><strong>Body mechanics · Creature</strong></div>
+          <div><span>Audio</span><strong>Original mix</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Craft ────────────────────────────────────────────────────────── -->
+    <section class="section section--craft" id="craft">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__label reveal">Chapter II</p>
+          <h2 class="section__title reveal" style="--d:.05s">The craft behind the motion</h2>
+          <p class="section__lede reveal" style="--d:.1s">
+            The reel is not a collection of clips. Each chapter is a study in a
+            specific principle — the same fundamentals the World of Warcraft
+            animation team asks for.
+          </p>
+        </header>
+
+        <div class="principles">
+          <article class="principle reveal">
+            <span class="principle__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M6 24c5-1 7-4 7-8V7M13 16c5 0 8-3 8-7M21 9c4 1 6 4 5 8-1 4-5 6-9 5"/><circle cx="6" cy="24" r="2"/></svg>
+            </span>
+            <h3>Anticipation</h3>
+            <p>The coil before the pounce. A held pose that tells the audience what is about to happen — and makes the action land harder.</p>
+            <p class="principle__seen">Seen in: Tiger leaps</p>
+          </article>
+
+          <article class="principle reveal" style="--d:.05s">
+            <span class="principle__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><circle cx="7" cy="9" r="3"/><circle cx="16" cy="16" r="3"/><circle cx="25" cy="23" r="3"/><path d="M9.5 11.5l4 2M18.5 18.5l4 2"/></svg>
+            </span>
+            <h3>Follow-through &amp; overlap</h3>
+            <p>Nothing stops at once. The tail follows the spine, the guard’s armour settles after the step, the paws settle after the contact.</p>
+            <p class="principle__seen">Seen in: Argonian guard</p>
+          </article>
+
+          <article class="principle reveal" style="--d:.1s">
+            <span class="principle__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><ellipse cx="16" cy="10" rx="10" ry="4"/><ellipse cx="16" cy="16" rx="6" ry="4"/><ellipse cx="16" cy="23" rx="11" ry="3.5"/><path d="M16 4v20"/></svg>
+            </span>
+            <h3>Squash &amp; stretch</h3>
+            <p>Compression on the landing, extension in the air. Used with restraint so the tiger stays solid, never rubbery.</p>
+            <p class="principle__seen">Seen in: Tiger leaps</p>
+          </article>
+
+          <article class="principle reveal" style="--d:.15s">
+            <span class="principle__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 4v18M8 14l8 8 8-8M6 28h20"/><circle cx="16" cy="4" r="1.5"/></svg>
+            </span>
+            <h3>Weight &amp; balance</h3>
+            <p>The centre of gravity leads. Feet plant, hips shift, and the pose reads as supported — even in a stylized guard.</p>
+            <p class="principle__seen">Seen in: Tactical walk</p>
+          </article>
+
+          <article class="principle reveal" style="--d:.2s">
+            <span class="principle__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M5 25C8 12 18 7 27 6"/><circle cx="5" cy="25" r="2"/><circle cx="13" cy="15" r="2"/><circle cx="21" cy="10" r="2"/><circle cx="27" cy="6" r="2"/></svg>
+            </span>
+            <h3>Arcs &amp; silhouette</h3>
+            <p>Motion travels on arcs, and every key pose must read as a shape. If the silhouette is unclear, the action is unclear.</p>
+            <p class="principle__seen">Seen in: Tiger walk cycle</p>
+          </article>
+
+          <article class="principle reveal" style="--d:.25s">
+            <span class="principle__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/><circle cx="24" cy="24" r="3"/><path d="M10.5 10.5L13.5 13.5M18.5 18.5l3 3"/></svg>
+            </span>
+            <h3>FK / IK</h3>
+            <p>Forward kinematics for arcs and overlap, inverse kinematics for planted contacts. The right tool for the right body part.</p>
+            <p class="principle__seen">Seen in: All chapters</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── About ────────────────────────────────────────────────────────── -->
+    <section class="section section--about" id="about">
+      <div class="wrap about">
+        <div class="about__panel frame reveal">
+          <span class="ornament ornament--tl" aria-hidden="true"></span>
+          <span class="ornament ornament--tr" aria-hidden="true"></span>
+          <span class="ornament ornament--bl" aria-hidden="true"></span>
+          <span class="ornament ornament--br" aria-hidden="true"></span>
+
+          <button class="portrait" id="portrait" type="button" aria-pressed="false" aria-label="Emilie Baleste — reveal the quote">
+            <span class="portrait__media">
+              <img class="portrait__img" src="assets/img/emilie-portrait.jpg" alt="Portrait of Emilie Baleste in fantasy costume" width="1200" height="1600">
+              <span class="portrait__shade" aria-hidden="true"></span>
+              <span class="portrait__veil">
+                <span class="portrait__quote">“Animation is the art of making the audience feel the weight before they see the step.”</span>
+              </span>
+            </span>
+            <img class="portrait__frame" src="assets/img/cadre-fantasy.svg" alt="" aria-hidden="true" width="600" height="800">
+          </button>
+
+          <p class="about__caption">Toulouse · ESMA · Class of 2028</p>
+        </div>
+
+        <div class="about__copy">
+          <p class="section__label reveal">Chapter III</p>
+          <h2 class="section__title reveal" style="--d:.05s">About Emilie</h2>
+          <p class="about__lede reveal" style="--d:.1s">
+            I am a 3D animation student in my fourth year of a five-year
+            Master’s-level programme at ESMA Toulouse, specializing in
+            hand-keyed character and creature animation.
+          </p>
+          <p class="reveal" style="--d:.14s">
+            My work moves between bipeds, quadrupeds and stylized creatures.
+            I care about the unglamorous parts: contact poses, weight
+            distribution, clean arcs and the small overlap that makes a body
+            feel alive. I animate in Autodesk Maya, from block-out to polish,
+            and I use video reference and critique to push a shot further.
+          </p>
+          <p class="reveal" style="--d:.18s">
+            Taekwondo — I hold a black belt — shapes how I read combat timing
+            and physical performance. Cosplay and character acting keep me
+            inside the body I am animating, and theatre trained my sense of
+            timing, intention and stage presence. Drawing and character design
+            keep my eye on silhouette and expression. I am applying for the
+            Animation Intern role on World of Warcraft (R028384) and am open to
+            relocating to Irvine, California for the 12-week summer programme.
+          </p>
+
+          <ol class="timeline reveal" style="--d:.22s">
+            <li><span class="timeline__year">2023</span><span class="timeline__text">Joined ESMA Toulouse, 3D Animation Film programme.</span></li>
+            <li><span class="timeline__year">2024</span><span class="timeline__text">Crevette Survivor game jam — character animation and visual direction.</span></li>
+            <li><span class="timeline__year">2026</span><span class="timeline__text">Character and creature reel: tiger leap, tiger walk, tactical walk, Argonian guard.</span></li>
+            <li><span class="timeline__year">2027</span><span class="timeline__text">Available for a 12-week animation internship, mid-May or mid-June.</span></li>
+          </ol>
+
+          <div class="about__facts reveal" style="--d:.26s">
+            <div><span>Languages</span><strong>French · English (B2) · Chinese (A2)</strong></div>
+            <div><span>Interests</span><strong>Taekwondo (black belt) · Cosplay · Theatre · Character acting · Drawing</strong></div>
+            <div><span>Location</span><strong>Toulouse, France · open to the US</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Skills ───────────────────────────────────────────────────────── -->
+    <section class="section section--skills" id="skills">
+      <div class="wrap">
+        <header class="section__head section__head--split">
+          <div>
+            <p class="section__label reveal">Chapter IV</p>
+            <h2 class="section__title reveal" style="--d:.05s">Toolkit</h2>
+          </div>
+          <p class="section__lede reveal" style="--d:.1s">
+            Honest levels, not inflated bars. The reel is the proof; this is
+            the kit behind it.
+          </p>
+        </header>
+
+        <div class="skills">
+          <div class="skill-group reveal">
+            <h3>Software</h3>
+            <ul class="skill-list">
+              <li><span>Autodesk Maya</span><em>Advanced</em></li>
+              <li><span>Adobe Photoshop</span><em>Working</em></li>
+              <li><span>Substance 3D Painter</span><em>Working</em></li>
+              <li><span>Houdini</span><em>Basic</em></li>
+              <li><span>Unreal Engine</span><em>Basic</em></li>
+              <li><span>Nuke</span><em>Basic</em></li>
+              <li><span>ZBrush</span><em>Basic</em></li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal" style="--d:.06s">
+            <h3>Animation</h3>
+            <ul class="skill-tags">
+              <li>Hand-keyed animation</li>
+              <li>2D &amp; 3D principles</li>
+              <li>Body mechanics</li>
+              <li>Anticipation</li>
+              <li>Follow-through</li>
+              <li>Overshoot</li>
+              <li>Squash &amp; stretch</li>
+              <li>Weight &amp; balance</li>
+              <li>FK / IK</li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal" style="--d:.12s">
+            <h3>Asset types</h3>
+            <ul class="skill-tags">
+              <li>Humanoid bipeds</li>
+              <li>Quadrupeds</li>
+              <li>Stylized creatures</li>
+            </ul>
+            <h3 class="skill-group__sub">Workflow</h3>
+            <ul class="skill-tags">
+              <li>Block-out</li>
+              <li>Blocking</li>
+              <li>Posing</li>
+              <li>Video reference</li>
+              <li>Basic rigging</li>
+              <li>Critique &amp; iteration</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Contact ──────────────────────────────────────────────────────── -->
+    <section class="section section--contact" id="contact">
+      <div class="wrap contact">
+        <div class="contact__copy">
+          <p class="section__label reveal">Chapter V</p>
+          <h2 class="contact__title reveal" style="--d:.05s">Let’s build<br>the next world.</h2>
+          <p class="contact__lede reveal" style="--d:.1s">
+            I am looking for a 12-week animation internship starting mid-May or
+            mid-June 2027, in person at Blizzard in Irvine. If the reel fits
+            your team, I would love to talk.
+          </p>
+          <div class="contact__actions reveal" style="--d:.15s">
+            <a class="btn btn--primary" id="contactEmail" href="#" hidden>Send an email</a>
+            <button class="btn btn--ghost" id="copyEmail" type="button" hidden>Copy address</button>
+            <a class="btn btn--ghost" id="cvLink" href="donnees/Emilie_Baleste_CV.pdf" download hidden>Download CV</a>
+          </div>
+          <p class="contact__fallback" id="contactFallback">Contact details are available on request.</p>
+          <ul class="contact__links reveal" style="--d:.2s">
+            <li><a id="phoneLink" href="#" hidden>Phone</a></li>
+            <li><a id="linkedinLink" href="#" hidden>LinkedIn</a></li>
+            <li><a id="artstationLink" href="#" hidden>ArtStation</a></li>
+            <li><a id="reelLink" href="#" hidden>Demo reel</a></li>
+            <li><span class="contact__location">Toulouse, France · open to Irvine, CA</span></li>
+          </ul>
+        </div>
+
+        <aside class="contact__card frame reveal" style="--d:.18s">
+          <span class="ornament ornament--tl" aria-hidden="true"></span>
+          <span class="ornament ornament--tr" aria-hidden="true"></span>
+          <span class="ornament ornament--bl" aria-hidden="true"></span>
+          <span class="ornament ornament--br" aria-hidden="true"></span>
+          <p class="contact__card-label">Availability</p>
+          <p class="contact__card-big">Summer<br>2027</p>
+          <dl class="contact__card-list">
+            <div><dt>Role</dt><dd>Animation Intern · World of Warcraft</dd></div>
+            <div><dt>Requisition</dt><dd>R028384</dd></div>
+            <div><dt>Duration</dt><dd>12 weeks · in person</dd></div>
+            <div><dt>Location</dt><dd>Irvine, California</dd></div>
+            <div><dt>Start</dt><dd>Mid-May or mid-June</dd></div>
+          </dl>
+          <p class="contact__card-note">Relocation-ready. Portfolio, reel and CV available.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <svg class="footer__crest" viewBox="0 0 120 140" aria-hidden="true"><use href="#crest-shape"></use></svg>
+        <div>
+          <p class="footer__name">Emilie Baleste</p>
+          <p class="footer__role">3D Character &amp; Creature Animator</p>
+        </div>
+      </div>
+      <p class="footer__legal">
+        Fan-made portfolio. Not affiliated with or endorsed by Blizzard
+        Entertainment. World of Warcraft is a trademark of Blizzard
+        Entertainment. All animation and artwork © Emilie Baleste.
+      </p>
+      <a class="footer__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Contact details live in donnees/ (never published). -->
+  <script src="donnees/contact.js" onerror="this.remove()"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
